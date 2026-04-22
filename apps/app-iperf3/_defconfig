@@ -1,0 +1,37 @@
+CONFIG_UK_NAME="app-iperf3"
+
+# Architectural stuff
+CONFIG_ARCH_ARM_64=y
+CONFIG_PLAT_KVM=y
+CONFIG_KVM_BOOT_PROTO_QEMU_VIRT=y
+# CONFIG_LIBUKINTCTLR_GICV2 is not set
+CONFIG_LIBUKINTCTLR_GICV3=y
+
+# We need paging for CCA support
+CONFIG_PAGING=y
+
+# CCA support
+CONFIG_LIBUKRSI=y
+CONFIG_LIBUKARM_CCA_GUEST=y
+
+# Virtio: over PCI, not MMIO
+CONFIG_LIBVIRTIO_MMIO=n
+
+# Rootfs
+CONFIG_LIBVFSCORE_AUTOMOUNT_ROOTFS=y
+# 2025-05-12 use embedded initrd as external initrd seems only to work with Linux boot
+# protocol, which doesn't seem to work under CCA (don't know why).
+CONFIG_LIBVFSCORE_ROOTFS_EINITRD_PATH="<<PWD>>/rootfs-iperf3.cpio"
+CONFIG_LIBVFSCORE_ROOTFS_EINITRD=y
+
+# Enable iperf3
+CONFIG_LIBIPERF3=y
+CONFIG_LIBIPERF3_MAIN_FUNCTION=y
+
+# Debugging
+CONFIG_LIBUKDEBUG_PRINTK_INFO=y
+
+CONFIG_LIBUKBOUNCEBUF_POOL=y
+
+# CONFIG_LIBUKLIBPARAM=y
+
