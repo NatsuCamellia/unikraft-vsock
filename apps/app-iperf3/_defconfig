@@ -11,10 +11,16 @@ CONFIG_LIBSYSCALL_SHIM_LEGACY_VERBOSE=n
 # Virtio: over PCI, not MMIO
 CONFIG_LIBVIRTIO_MMIO=n
 
+# Disable HWRNG, ava-1 CPU doesn't support it
+CONFIG_LIBUKRANDOM_LCPU=n
+CONFIG_LIBUKRANDOM_DTB_SEED=n
+# This avoid crashes resulted from reseeding
+CONFIG_LIBUKRANDOM_RESEED=n
+
 # Enable iperf3
 CONFIG_LIBIPERF3=y
 CONFIG_LIBIPERF3_MAIN_FUNCTION=y
 
-# Debugging
-CONFIG_LIBUKDEBUG_PRINTK_INFO=y
+# Debugging - set logger level to info
+# CONFIG_LIBUKPRINT_KLVL_INFO=y
 
