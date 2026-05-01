@@ -10,6 +10,7 @@ Configure and build:
 cd app-iperf3/
 
 ./defconfig.sh
+./create_rootfs.sh
 make -j`nproc`
 ```
 
