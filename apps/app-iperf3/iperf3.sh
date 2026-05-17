@@ -12,4 +12,5 @@ qemu-system-aarch64 \
 	-nographic \
 	-device virtio-net-pci,netdev=net0 \
 	-netdev user,id=net0,hostfwd=tcp::5201-:5201 \
+	-device vhost-vsock-device,bus=virtio-mmio-bus.0,guest-cid=3 \
 
