@@ -44,7 +44,7 @@ int main() {
             CHECK_ERR(connect(vsock_fd, (struct sockaddr *)&svm, sizeof(svm)) < 0, "fail to connect VSOCK");
 
             if (conn_count % 2 == 0) {
-                printf("[Splice] Data Channel %d\n", conn_count);
+                printf("[Splice] Establishing Channel %d\n", conn_count);
                 int pipe_t2v[2], pipe_v2t[2];
                 pipe(pipe_t2v);
                 pipe(pipe_v2t);
