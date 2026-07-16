@@ -6,7 +6,7 @@ MEM=8192
 # Server, IPv4
 ARGS="-s -4"
 
-qemu-system-aarch64 \
+/tmp2/vsock-net/qemu/build/qemu-system-aarch64 \
 	-M virt \
 	-cpu max \
 	-smp $SMP \
